@@ -38,13 +38,13 @@ def validate_html() -> None:
         ok("Starts with <!doctype>")
 
     sections = re.findall(r'<section class="sec" id="([^"]+)"', src)
-    if len(sections) == 9:
-        ok(f"All 9 sections found: {', '.join(sections)}")
+    if len(sections) == 12:
+        ok(f"All 12 sections found: {', '.join(sections)}")
     else:
-        fail(f"Expected 9 sections, found {len(sections)}")
+        fail(f"Expected 12 sections, found {len(sections)}")
 
-    for idn in ["basics", "start", "how", "brain", "system",
-                "team", "bots", "rules", "sources"]:
+    for idn in ["basics", "start", "how", "cost", "skills", "agents",
+                "brain", "system", "team", "bots", "rules", "sources"]:
         if f'id="{idn}"' in src:
             ok(f'  Section id="{idn}" present')
         else:
@@ -55,10 +55,26 @@ def validate_html() -> None:
     else:
         fail("Bot grid container missing")
 
-    if '<dialog id="dlg"' in src:
-        ok("Dialog element present")
+    if '<dialog id="dlg"' in src and '<dialog class="drawer" id="srcDrawer"' in src:
+        ok("Bot dialog and Sources slide-over drawer present")
     else:
-        fail("Dialog element missing")
+        fail("Bot dialog or Sources drawer missing")
+
+    if 'id="roadmap"' in src and 'class="hl"' in src and 'assets/hermes-icon.png"' in src:
+        ok("v5/v6 enhancements present (roadmap, .hl highlights, header icon)")
+    else:
+        fail("Missing roadmap, .hl, or header icon")
+
+    if 'assets/art/hero-temple.png' in src and 'class="hero-art"' in src and '.plate{' in src:
+        ok("v6 Hero artwork & dormant .plate CSS present")
+    else:
+        fail("Missing v6 Hero artwork or .plate CSS")
+
+    plates_active = len(re.findall(r'<figure class="plate"', src))
+    if plates_active == 0 and all(f"FUTURE_PLATE_0{i}" in src for i in (1, 2, 3)):
+        ok("Future 3 divider plates staged via comments (unmounted pending approval)")
+    else:
+        fail(f"Expected 0 mounted .plate elements + 3 FUTURE_PLATE comments, found mounted={plates_active}")
 
     if '<script src="prompts.js">' in src:
         ok('prompts.js ref correct: src="prompts.js"')
@@ -70,6 +86,38 @@ def validate_html() -> None:
         ok(f"Copy buttons found ({n_copy})")
     else:
         fail(f"Expected >=8 copy buttons, found {n_copy}")
+
+    n_deep = len(re.findall(r'<details class="deep"', src))
+    if n_deep >= 6:
+        ok(f"Progressive disclosure blocks found ({n_deep})")
+    else:
+        fail(f"Expected >=6 <details class=\"deep\"> blocks, found {n_deep}")
+
+    if "Field Guide v2" in src or "Field Guide · v2" in src or "Kidsonthedrugs" in src or "— " in src or " —" in src:
+        fail("Stale version tag, private repo link, or em-dash found in index.html")
+    else:
+        ok("No stale version tags, private links, or prose em-dashes")
+
+    if "https://x.com/0xdierich" in src and 'id="tabAllBtn"' in src and 'src="sources-data.js"' in src:
+        ok("Author attribution (@0xdierich) & local 98-source drawer present")
+    else:
+        fail("Missing @0xdierich attribution or local 98-source drawer")
+
+    # Inline script syntax check
+    m_js = re.findall(r"<script>([\s\S]*?)</script>", src)
+    if m_js:
+        import shutil, subprocess, tempfile
+        node = shutil.which("node")
+        if node:
+            with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+                tf.write(m_js[-1])
+                tpath = tf.name
+            r = subprocess.run([node, "--check", tpath], capture_output=True, text=True)
+            Path(tpath).unlink(missing_ok=True)
+            if r.returncode == 0:
+                ok("Inline <script> parses cleanly (node --check)")
+            else:
+                fail(f"Inline <script> syntax error: {r.stderr.strip()}")
 
     # Balanced tags
     open_tags: list[str] = []
@@ -112,10 +160,11 @@ def validate_prompts_js() -> None:
         fail(f"Expected 10 bots, found {len(bots)}")
     sc = len(re.findall(r'steps:\[', src))
     pc = len(re.findall(r'prompt:\[', src))
-    if sc == 10 and pc == 10:
-        ok("All bots have steps + prompt arrays")
+    mc = len(re.findall(r'mode:"[^"]+"', src))
+    if sc == 10 and pc == 10 and mc == 10:
+        ok("All 10 bots have mode, steps, and prompt arrays")
     else:
-        fail(f"steps={sc} prompt={pc} (expected 10 each)")
+        fail(f"mode={mc} steps={sc} prompt={pc} (expected 10 each)")
 
     # A `];` tail is not proof the file parses: the object list was once left
     # unclosed while startsWith/endsWith both passed. Parse it for real.
@@ -171,6 +220,29 @@ def validate_assets():
         ok(f"Favicon exists ({FAVICON.stat().st_size} bytes)")
     else:
         fail("Favicon missing")
+    if (ROOT / "llms.txt").exists():
+        llms_txt = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        bots = re.findall(r'name:"([^"]+)"', PROMPTS_JS.read_text(encoding="utf-8"))
+        missing = [b for b in bots if b not in llms_txt]
+        if not missing:
+            ok(f"llms.txt exists and includes all {len(bots)} bots")
+        else:
+            fail(f"llms.txt missing bots: {missing}")
+    else:
+        fail("llms.txt missing")
+    if (ROOT / "SOURCES.md").exists():
+        ok(f"SOURCES.md exists ({(ROOT / 'SOURCES.md').stat().st_size} bytes)")
+    else:
+        fail("SOURCES.md missing")
+    sd = ROOT / "sources-data.js"
+    if sd.exists() and _syntax_ok(sd):
+        ok(f"sources-data.js exists and parses cleanly ({sd.stat().st_size} bytes)")
+    else:
+        fail("sources-data.js missing or invalid JS")
+    if (ROOT / "assets" / "art" / "hero-temple.png").exists() and (ROOT / "scripts" / "dither_art.py").exists():
+        ok("dither_art.py and assets/art/hero-temple.png exist")
+    else:
+        fail("dither_art.py or assets/art/hero-temple.png missing")
     if (ROOT / "assets").is_dir():
         ok("assets/ directory exists")
     else:
@@ -201,12 +273,16 @@ def validate_colors():
         return
     css = INDEX.read_text(encoding="utf-8")
     for name, code in [("blue #0000f2", "#0000f2"),
-                       ("cream #ffe6cb", "#ffe6cb"),
+                       ("cobalt wash #eef2ff", "#eef2ff"),
                        ("gold #ffbd39", "#ffbd39")]:
         if code in css:
             ok(f"Brand color {name} found")
         else:
             fail(f"Brand color {name} missing")
+    if "#ffe6cb" in css:
+        fail("Legacy peach wash #ffe6cb still present")
+    else:
+        ok("Legacy peach wash #ffe6cb removed")
 
 
 def main() -> int:

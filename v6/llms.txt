@@ -1,4 +1,4 @@
-# Hermes Agent Field Guide v3 — Agent Onboarding & Migration
+# Hermes Agent Field Guide — Agent Onboarding & Migration
 
 > Machine-readable onboarding for **Hermes Agent v0.23.1+** (and helper agents such as **Claude Code**, **Codex**, or **Grok Bot** helping a human set up Hermes).
 > Execute one step at a time. Show real command output after each step. Ask before any step that spends money, deletes data, alters production files, or connects external accounts.
