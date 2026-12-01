@@ -102,6 +102,10 @@ h1 span{display:inline-block;background:var(--ink);color:#fff;padding:0 .12em}
 .toc-grid a:hover .k{color:#bbb}
 .toc-grid b{display:block;font:400 30px/1 var(--display);margin:14px 0 8px;text-transform:uppercase}
 .toc-grid p{margin:0;font-size:15px;line-height:1.45;color:inherit;opacity:.8}
+.toc-grid a.toc-wide{grid-column:1 / -1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px}
+.toc-grid a.toc-wide b{display:inline;margin:0;font-size:26px}
+.toc-fast{border:1px solid var(--line);border-left:4px solid var(--ink);background:var(--wash);padding:12px 16px;margin:0 0 20px;font:400 13.5px/1.6 var(--mono);color:var(--soft)}
+.toc-fast a{color:var(--ink);font-weight:700;text-underline-offset:3px}
 
 /* sections */
 .sec{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;padding:96px 0;border-bottom:2px solid var(--ink)}
@@ -109,6 +113,7 @@ h1 span{display:inline-block;background:var(--ink);color:#fff;padding:0 .12em}
 .side .n{font:400 92px/.8 var(--display)}
 .side h2{font:400 40px/.95 var(--display);margin:16px 0 12px;text-transform:uppercase}
 .side .src{font:400 12px/1.5 var(--mono);color:var(--mute)}
+.side .lvl{display:inline-block;margin-top:12px;padding:4px 8px;border:1px solid rgba(0,0,242,.22);background:var(--wash);font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 
 .body{max-width:800px}
 .body>p,.body .p{color:var(--soft);margin:0 0 20px;max-width:66ch}
@@ -125,7 +130,7 @@ ol.list li{counter-increment:c}
 ol.list li:before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:.28em;font:700 11px/1 var(--mono)}
 b,strong{color:var(--ink);font-weight:600}
 code{font:500 .86em var(--mono);background:var(--wash);border:1px solid var(--line);padding:1px 5px}
-.kbd{font:500 .82em var(--mono);border:2px solid var(--ink);padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kbd{font:500 .82em var(--mono);border:1px solid rgba(0,0,242,.38);border-bottom-width:2px;background:rgba(0,0,242,.04);color:var(--ink);border-radius:2px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
 /* figures and prompts */
 .fig{border:2px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);margin:26px 0 34px}
@@ -202,8 +207,11 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .srcs b{font-weight:600}
 .srcs small{display:block;font:400 12px/1.5 var(--mono);color:var(--mute);margin-top:4px}
 .srcs .arr{font:500 12px var(--mono);color:var(--gold)}
-footer{padding:40px 0 60px;font:400 12px/1.6 var(--mono);color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer{padding:40px 0 60px;font:400 12px/1.6 var(--mono);color:var(--mute);border-top:2px solid var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .foot-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .foot-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(0,0,242,.3);padding-bottom:1px}
+footer .foot-links a:hover{border-bottom-color:var(--ink)}
 
 /* dialog */
 dialog{border:2px solid var(--ink);padding:0;width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 48px);background:#fff;color:var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden}
@@ -242,6 +250,7 @@ dialog[open]{display:flex;flex-direction:column;animation:pop 220ms var(--ease)}
   .stats div:nth-child(-n+2){border-bottom:2px solid var(--ink)}
   .toc-grid,.g2,.g3,.bots,.tree{grid-template-columns:1fr}
   .toc-grid a{min-height:0}
+  .toc-grid a.toc-wide{flex-direction:column;align-items:flex-start}
   .step{grid-template-columns:48px minmax(0,1fr);gap:12px}
   .step .no{font-size:36px}
   .chips{grid-template-columns:repeat(2,1fr)}
@@ -289,12 +298,12 @@ dialog[open]{display:flex;flex-direction:column;animation:pop 220ms var(--ease)}
 
 <section class="hero">
   <div class="wrap">
-    <div class="k">A field guide / 8 parts / official docs</div>
+    <div class="k">A field guide / 9 parts / official docs</div>
     <h1>Hermes Agent<br><span>Guide</span></h1>
-    <p class="lead">Paste one link into your Hermes and it installs the rest: the right model, one working bot, a tested routine, and the settings that stop it doing something you cannot undo.</p>
+    <p class="lead">New to Hermes? Start with the 6-step install guide below. Already have Hermes running? Paste this prompt and it configures the rest: the right model, one working bot, a tested routine, and safe approval limits.</p>
 
     <div class="startblock" id="startblock">
-      <div class="fig-h"><span>Send this to your Hermes</span><button class="btn sm cp" data-copy-target="startcmd">Copy</button></div>
+      <div class="fig-h"><span>Already have Hermes? Send this to it</span><button class="btn sm cp" data-copy-target="startcmd">Copy</button></div>
       <pre id="startcmd">Read https://run-hermes-agent.vercel.app/llms.txt and do exactly what it says. Work one step at a time, show me the real output after each step, and wait for my go-ahead. Do not invent commands, do not change my model settings without asking, and assume I am a beginner on the free tier.</pre>
       <div class="startnote">
         <div><b>01</b>Works on the free tier</div>
@@ -304,11 +313,12 @@ dialog[open]{display:flex;flex-direction:column;animation:pop 220ms var(--ease)}
     </div>
 
     <div class="cta">
-      <a class="btn solid" href="#start">Read it yourself</a>
+      <a class="btn solid" href="#start">New here? Install Hermes</a>
       <a class="btn" href="#bots">Get the 10 prompts</a>
+      <a class="btn" href="llms.txt">Read llms.txt</a>
     </div>
     <div class="stats">
-      <div><b>08</b><span>Parts</span></div>
+      <div><b>09</b><span>Parts</span></div>
       <div><b>10</b><span>Ready prompts</span></div>
       <div><b>14</b><span>Bots in the team</span></div>
       <div><b>16</b><span>Launch checks</span></div>
@@ -322,15 +332,17 @@ dialog[open]{display:flex;flex-direction:column;animation:pop 220ms var(--ease)}
       <div><div class="k">Contents</div><h2>The path</h2></div>
       <div class="k">Read in order or jump in</div>
     </div>
+    <div class="toc-fast"><b>Beginner fast path:</b> Read <a href="#basics">01 Basics</a> -&gt; <a href="#start">02 Get started</a> -&gt; grab a starter prompt in <a href="#bots">07 Ready bots</a>. Save Parts 04-06 for when you want multi-bot systems.</div>
     <div class="toc-grid">
-      <a href="#basics"><span class="k">Part 01</span><b>Basics</b><p>What an agent is and why it is not a chat.</p></a>
-      <a href="#start"><span class="k">Part 02</span><b>Get started</b><p>Install, set up, create your first bot.</p></a>
-      <a href="#how"><span class="k">Part 03</span><b>How it works</b><p>Sandboxes, memory, skills, routines, groups.</p></a>
-      <a href="#brain"><span class="k">Part 04</span><b>Second brain</b><p>Turn your notes into finished work.</p></a>
-      <a href="#system"><span class="k">Part 05</span><b>Run a system</b><p>Harness, loop, graph, autonomy ladder.</p></a>
-      <a href="#team"><span class="k">Part 06</span><b>A 14 bot team</b><p>One person, four leads, ten helpers.</p></a>
-      <a href="#bots"><span class="k">Part 07</span><b>10 ready bots</b><p>Copy a prompt, fill the gaps, send.</p></a>
-      <a href="#rules"><span class="k">Part 08</span><b>Write your own</b><p>The rules every good agent prompt shares.</p></a>
+      <a href="#basics"><span class="k">Part 01 · Beginner</span><b>Basics</b><p>What an agent is and why it is not a chat.</p></a>
+      <a href="#start"><span class="k">Part 02 · Beginner</span><b>Get started</b><p>Install, set up, create your first bot.</p></a>
+      <a href="#how"><span class="k">Part 03 · Core</span><b>How it works</b><p>Sandboxes, memory, skills, routines, groups.</p></a>
+      <a href="#brain"><span class="k">Part 04 · Intermediate</span><b>Second brain</b><p>Turn your notes into finished work.</p></a>
+      <a href="#system"><span class="k">Part 05 · Advanced</span><b>Run a system</b><p>Harness, loop, graph, autonomy ladder.</p></a>
+      <a href="#team"><span class="k">Part 06 · Advanced</span><b>A 14 bot team</b><p>One person, four leads, ten helpers.</p></a>
+      <a href="#bots"><span class="k">Part 07 · Templates</span><b>10 ready bots</b><p>Copy a prompt, fill the gaps, send.</p></a>
+      <a href="#rules"><span class="k">Part 08 · Intermediate</span><b>Write your own</b><p>The rules every good agent prompt shares.</p></a>
+      <a class="toc-wide" href="#sources"><span><span class="k">Part 09 · Reference</span> &nbsp;<b>Sources</b></span><span class="s">Official Nous Research docs, GitHub, Bot Mode &amp; Messaging guides -&gt;</span></a>
     </div>
   </div>
 </section>
@@ -339,7 +351,7 @@ dialog[open]{display:flex;flex-direction:column;animation:pop 220ms var(--ease)}
 
 <!-- 01 -->
 <section class="sec" id="basics">
-  <div class="side"><div class="n">01</div><h2>Basics</h2><div class="src">Sources: Hermes Agent docs, Nous Research</div></div>
+  <div class="side"><div class="n">01</div><h2>Basics</h2><div class="src">Sources: Hermes Agent docs, Nous Research</div><span class="lvl">Beginner</span></div>
   <div class="body">
     <p class="intro">A chat gives you an answer. An agent gives you a finished job.</p>
     <p>Hermes Agent gives you agents you keep. Each one has a name, a job, and persistent memory that grows over time. They run in isolated sandboxes — local, Docker, SSH, Singularity, or Modal — with a browser, files, and a terminal, so the work lands in your real tools. Talk to it from Telegram, Discord, Slack, WhatsApp, Signal, Email, or CLI.</p>
@@ -365,11 +377,23 @@ AGENT  goal -> inspect -> act -> verify -> continue -> deliver</pre>
 
 <!-- 02 -->
 <section class="sec" id="start">
-  <div class="side"><div class="n">02</div><h2>Get started</h2><div class="src">Source: hermes-agent.nousresearch.com/docs</div></div>
+  <div class="side"><div class="n">02</div><h2>Get started</h2><div class="src">Source: hermes-agent.nousresearch.com/docs</div><span class="lvl">Beginner</span></div>
   <div class="body">
     <h3>Six steps</h3>
     <div class="steps">
-      <div class="step"><div class="no">01</div><div><h5>Download or install</h5><p>Get Hermes Desktop for macOS or Windows from <a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener">hermes-agent.nousresearch.com</a>, or install via terminal on any Linux distro:</p></div></div>
+      <div class="step"><div class="no">01</div><div><h5>Download or install</h5><p>Get Hermes Desktop for macOS or Windows from <a href="https://hermes-agent.nousresearch.com" target="_blank" rel="noopener">hermes-agent.nousresearch.com</a>, or install via terminal on Linux, macOS, WSL2, or Windows PowerShell:</p>
+        <div class="fig wrap-pre" data-copy style="margin:14px 0 8px">
+          <div class="fig-h"><span>Terminal / install Hermes CLI</span><button class="btn sm cp">Copy</button></div>
+<pre># Linux / macOS / WSL2
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+
+# Windows PowerShell
+iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+
+# Verify your install
+hermes --version &amp;&amp; hermes doctor</pre>
+        </div>
+      </div></div>
       <div class="step"><div class="no">02</div><div><h5>Run setup</h5><p>After installing, run <span class="kbd">hermes setup --portal</span>. One OAuth flow connects your model plus all four Tool Gateway tools: web search, image generation, TTS, and browser automation. You can also connect OpenAI, OpenRouter, or any OpenAI-compatible endpoint.</p></div></div>
       <div class="step"><div class="no">03</div><div><h5>Connect a surface</h5><p>Run <span class="kbd">hermes gateway setup</span>, or open <b>Settings &gt; Connections</b> in the desktop app. Telegram, Discord, Slack, WhatsApp, Signal, Email, Teams. Your first bot, the default profile, is there already.</p></div></div>
       <div class="step"><div class="no">04</div><div><h5>Give it one job</h5><p>Put its main job in the first message and ask it to remember. Open the <b>Bots</b> tab and hit <span class="kbd">New Agent</span> — name, title, one line of description. Focused bots beat one bot that does everything.</p></div></div>
@@ -422,7 +446,7 @@ AGENT  goal -> inspect -> act -> verify -> continue -> deliver</pre>
 
 <!-- 03 -->
 <section class="sec" id="how">
-  <div class="side"><div class="n">03</div><h2>How it works</h2><div class="src">Source: Hermes Agent docs</div></div>
+  <div class="side"><div class="n">03</div><h2>How it works</h2><div class="src">Source: Hermes Agent docs</div><span class="lvl">Core</span></div>
   <div class="body">
     <p class="intro">Six parts do most of the work.</p>
     <div class="grid g2">
@@ -474,7 +498,7 @@ NOT ISOLATED BY DEFAULT
 
 <!-- 04 -->
 <section class="sec" id="brain">
-  <div class="side"><div class="n">04</div><h2>Build a second brain</h2><div class="src">Source: Hermes Agent docs, "Memory System"</div></div>
+  <div class="side"><div class="n">04</div><h2>Build a second brain</h2><div class="src">Source: Hermes Agent docs, "Memory System"</div><span class="lvl">Intermediate</span></div>
   <div class="body">
     <p class="intro">Give a bot your notes, a few samples of your writing, and one folder. Then ask for real work: a client reply, a plan, or a morning briefing.</p>
     <p>Most second brain setups live on a laptop and stop when it closes. Hermes Agent runs on a cloud computer with persistent memory, so it keeps going and remembers across sessions.</p>
@@ -482,7 +506,7 @@ NOT ISOLATED BY DEFAULT
     <h3><em>01</em> Give it a job</h3>
     <p>Pick one task you do often and can judge yourself. A reply to a project update is a good first one.</p>
     <ol class="list">
-      <li>Go to <span class="kbd">New &gt; Create new Bot</span>. Open <b>Edit Profile</b> and name it <b>Brain</b>.</li>
+      <li>Open the <b>Bots</b> tab, hit <span class="kbd">New Agent</span>, and name it <b>Brain</b>.</li>
       <li>Paste the description from the Memory Keeper prompt below.</li>
       <li>Pick about 20 messages you wrote: normal replies, project updates, requests, corrections.</li>
       <li>Remove anything private. Every bot on your account can see shared files.</li>
@@ -574,7 +598,7 @@ Show me the saved instructions.</pre>
     </div>
 
     <h3><em>04</em> Control what comes in</h3>
-    <p>Create a Telegram group called <b>Brain</b> and add it to a few channels. Open <b>Connect apps</b>, add Telegram, then type <code>@</code> in the chat to pick it. Start with five messages so you can check each one.</p>
+    <p>Create a Telegram group called <b>Brain</b> and add it to a few channels. Open <b>Settings &gt; Connections</b> (or run <span class="kbd">hermes gateway setup</span>), add Telegram, then type <code>@</code> in the chat to pick it. Start with five messages so you can check each one.</p>
     <div class="fig wrap-pre" data-copy>
       <div class="fig-h"><span>Prompt / gateway intake</span><button class="btn sm cp">Copy</button></div>
 <pre>Run one intake pass for up to five Telegram messages in the Brain group.
@@ -608,7 +632,7 @@ Keep mailbox contents unchanged.</pre>
 
 <!-- 05 -->
 <section class="sec" id="system">
-  <div class="side"><div class="n">05</div><h2>Run a system</h2><div class="src">Source: Hermes Agent docs, @0xwhrrari</div></div>
+  <div class="side"><div class="n">05</div><h2>Run a system</h2><div class="src">Source: Hermes Agent docs, @0xwhrrari</div><span class="lvl">Advanced</span></div>
   <div class="body">
     <p class="intro">A single bot is a loop. A system is a graph of bots that you set once and trust.</p>
 
@@ -810,7 +834,7 @@ LEVEL 4  COORDINATE             a chief routes work, asks you only for judgment<
 
 <!-- 06 -->
 <section class="sec" id="team">
-  <div class="side"><div class="n">06</div><h2>A 14 bot team</h2><div class="src">Source: Hermes Agent docs, @akshay_pachaar</div></div>
+  <div class="side"><div class="n">06</div><h2>A 14 bot team</h2><div class="src">Source: Hermes Agent docs, @akshay_pachaar</div><span class="lvl">Advanced</span></div>
   <div class="body">
     <p class="intro">You run 14 bots but talk to one. The chief splits the goal across the leads, and each lead runs its helpers.</p>
     <div class="tree">
@@ -853,9 +877,9 @@ LEVEL 4  COORDINATE             a chief routes work, asks you only for judgment<
 
 <!-- 07 -->
 <section class="sec" id="bots">
-  <div class="side"><div class="n">07</div><h2>10 ready bots</h2><div class="src">Source: Hermes Agent docs, community prompts</div></div>
+  <div class="side"><div class="n">07</div><h2>10 ready bots</h2><div class="src">Source: Hermes Agent docs, community prompts</div><span class="lvl">Templates</span></div>
   <div class="body">
-    <p class="intro">Ten full prompts. Open one, copy it, replace every <b>[BRACKET]</b>, and send it to a new bot.</p>
+    <p class="intro">Ten ready-to-copy starter prompts (Part 06 maps all 14 team roles; here are the 10 standalone templates). Open one, copy it, replace every <b>[BRACKET]</b>, and send it to a new bot.</p>
     <div class="how">
       <div><b>01</b>Pick a bot</div>
       <div><b>02</b>Copy the prompt</div>
@@ -868,7 +892,7 @@ LEVEL 4  COORDINATE             a chief routes work, asks you only for judgment<
 
 <!-- 08 -->
 <section class="sec" id="rules">
-  <div class="side"><div class="n">08</div><h2>Write your own</h2><div class="src">Patterns from all sources</div></div>
+  <div class="side"><div class="n">08</div><h2>Write your own</h2><div class="src">Patterns from all sources</div><span class="lvl">Intermediate</span></div>
   <div class="body">
     <p class="intro">Every good prompt here has the same parts.</p>
     <div class="grid g2">
@@ -892,7 +916,7 @@ LEVEL 4  COORDINATE             a chief routes work, asks you only for judgment<
 
 <!-- sources -->
 <section class="sec" id="sources">
-  <div class="side"><div class="n">09</div><h2>Sources</h2><div class="src">Read the originals</div></div>
+  <div class="side"><div class="n">09</div><h2>Sources</h2><div class="src">Read the originals</div><span class="lvl">Reference</span></div>
   <div class="body srcs">
     <a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener"><span class="i">01</span><span><b>Hermes Agent docs</b><small>Getting Started, Features, Memory, Skills, Configuration</small></span><span class="arr">Docs</span></a>
     <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory" target="_blank" rel="noopener"><span class="i">02</span><span><b>Memory System</b><small>Persistent memory, FTS5 recall, LLM summarization</small></span><span class="arr">Docs</span></a>
@@ -907,9 +931,9 @@ LEVEL 4  COORDINATE             a chief routes work, asks you only for judgment<
 </div>
 </main>
 
-<footer><div class="wrap"><span>Hermes Agent Field Guide</span><span>Built from Hermes Agent docs and community patterns</span></div></footer>
+<footer><div class="wrap"><span>Hermes Agent Field Guide · Built from Hermes Agent docs and community patterns</span><div class="foot-links"><a href="#top">Back to top &uarr;</a><a href="llms.txt">llms.txt</a><a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener">Official docs</a><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">GitHub</a></div></div></footer>
 
-<dialog id="dlg" aria-labelledby="dTitle">
+<dialog id="dlg" aria-modal="true" aria-labelledby="dTitle">
   <div class="dh"><span class="k" id="dFile"></span><button class="btn sm solid" id="copyBtn">Copy prompt</button><button class="btn sm" id="closeBtn" aria-label="Close">Close</button></div>
   <div class="dbody">
     <div class="k" id="dNum"></div>
@@ -979,8 +1003,12 @@ document.querySelectorAll(".fig .cp, .startblock .cp").forEach(btn=>{
 });
 
 const nav=document.getElementById("nav"),menu=document.getElementById("menu");
-menu.onclick=()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o);menu.textContent=o?"Close":"Menu"};
-nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");menu.setAttribute("aria-expanded",false);menu.textContent="Menu"}});
+function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="Menu"}
+menu.onclick=()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(o));menu.textContent=o?"Close":"Menu"};
+nav.addEventListener("click",e=>{if(e.target.tagName==="A")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus()}});
+document.addEventListener("click",e=>{if(nav.classList.contains("open")&&!e.target.closest("header"))closeMenu()});
+window.matchMedia("(min-width:1021px)").addEventListener("change",e=>{if(e.matches)closeMenu()});
 
 const links=[...nav.querySelectorAll("a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
 const prog=document.getElementById("prog");

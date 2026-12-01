@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hermes Agent Field Guide · v uncommon</title>
+<meta name="description" content="How to use Hermes Agent. Setup, second brain, ten ready bots, and how to run a team of bots safely.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hermes Agent Field Guide">
+<meta property="og:title" content="Hermes Agent Field Guide · v uncommon">
+<meta property="og:description" content="Setup, second brain, ten ready bots, and how to run a team of bots safely.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/hermes-wing.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/v4.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ══ HERO STAGE ═══════════════════════════════════════════════════════
+     Two <canvas> layers behind the type (three.js ASCII wing + WebGL grain),
+     a third inline dither field on top of the big numeral readouts.
+     If WebGL is missing, the poster + CSS fallbacks carry the design. -->
+<header class="stage" id="top">
+  <canvas id="fxAscii" class="fx fx-ascii" aria-hidden="true"></canvas>
+  <canvas id="fxGrain" class="fx fx-grain" aria-hidden="true"></canvas>
+  <div class="grain-static" aria-hidden="true"></div>
+
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Hermes Agent Field Guide">
+      <span class="wing" aria-hidden="true"><img src="assets/hermes-wing.svg" alt=""></span>
+      <span class="brand-txt">Hermes<b>/</b>Field&nbsp;Guide</span>
+    </a>
+    <nav class="top" id="nav" aria-label="Sections">
+      <a href="#basics">Basics</a><a href="#start">Start</a><a href="#how">How</a>
+      <a href="#cost">Cost</a><a href="#skills">Skills</a><a href="#agents">Agents</a>
+      <a href="#brain">Brain</a><a href="#system">System</a><a href="#team">Team</a>
+      <a href="#bots">Bots</a><a href="#rules">Rules</a><a href="#sources">Sources</a>
+    </nav>
+    <button class="btn menu" id="menu" aria-expanded="false">Menu</button>
+    <span class="prog" id="prog" aria-hidden="true"></span>
+  </div>
+
+  <div class="hero wrap">
+    <p class="k" data-anim="k"><span class="rule"></span>A FIELD GUIDE / 11 PARTS / OFFICIAL DOCS</p>
+
+    <h1 class="title">
+      <span class="l1" data-scramble>HERMES</span>
+      <span class="l2"><span class="box" data-scramble>AGENT</span></span>
+    </h1>
+
+    <!-- v-version tag: this is the whole point of this build -->
+    <div class="vtag" data-anim="v">
+      <span class="v-lab">↓</span>
+      <span class="v-word" id="vWord" data-scramble>V UNCOMMON</span>
+      <span class="v-meta">// ui build, content untouched</span>
+    </div>
+
+    <p class="lead" data-anim="lead"></p>
+
+    <div class="startblock" id="startblock">
+      <div class="fig-h">
+        <span>Already have Hermes? Send this to it</span>
+        <button class="btn sm solid cp" data-copy-target="startcmd">Copy</button>
+      </div>
+      <pre id="startcmd"></pre>
+      <div class="startnote"></div>
+    </div>
+
+    <div class="cta" id="cta"></div>
+
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><i></i>scroll</div>
+</header>
+
+<main id="main">
+
+  <!-- contents / station map -->
+  <section class="toc" id="contents">
+    <div class="wrap">
+      <div class="toc-h">
+        <div>
+          <p class="k">The map</p>
+          <h2>Eleven parts</h2>
+        </div>
+        <p class="toc-note">Every card lands on a station. Nothing here changed from v2 except the skin.</p>
+      </div>
+      <div class="toc-grid" id="tocGrid"></div>
+    </div>
+  </section>
+
+  <div class="wrap" id="stations"></div>
+
+</main>
+
+<footer id="foot"></footer>
+
+<dialog id="dlg" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dh">
+    <span class="k" id="dFile"></span>
+    <button class="btn sm solid" id="copyBtn">Copy prompt</button>
+    <button class="btn sm" id="closeBtn" aria-label="Close">Close</button>
+  </div>
+  <div class="dbody">
+    <div class="k" id="dNum"></div>
+    <h2 id="dTitle"></h2>
+    <p class="desc" id="dDesc"></p>
+    <div class="chips" id="dSteps"></div>
+    <pre id="dPrompt"></pre>
+  </div>
+</dialog>
+
+<script src="prompts.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/bodies.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
